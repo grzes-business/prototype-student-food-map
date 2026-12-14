@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Student Eats · Plac Grunwaldzki",
+  title: "Student Eats · Wrocław",
   description:
-    "Student food deals around Plac Grunwaldzki in Wrocław, on a map.",
+    "Promocje na jedzenie i picie w całym Wrocławiu, na jednej mapie.",
 }
 
 export const viewport: Viewport = {
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="pl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
