@@ -59,7 +59,7 @@ export function ClusterPin({ count, activeCount, onSelect }: ClusterPinProps) {
         e.stopPropagation()
         onSelect()
       }}
-      aria-label={`Lokale w tym miejscu: ${count}, z trwającą promocją: ${activeCount}. Przybliż`}
+      aria-label={`Zoom in to see ${count} places (${activeCount} with active deals)`}
       className={cn(
         "relative flex cursor-pointer items-center justify-center rounded-full text-sm font-semibold tabular-nums outline-none",
         "transition-transform duration-200 ease-out hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring",

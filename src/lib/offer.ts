@@ -1,18 +1,15 @@
 import type { Offer, Weekday } from "@/data/places"
 
-const DAY_SHORT = ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."]
 const WEEKDAYS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-/** Human-friendly day range, e.g. "pon.–pt.", "codziennie", "wt. i czw.". */
+/** Human-friendly day range, e.g. "Mon–Fri", "Daily", "Tue and Thu". */
 export function formatDays(days: Weekday[]): string {
   const sorted = [...days].sort((a, b) => a - b)
-  if (sorted.length === 7) return "codziennie"
-  const names = sorted.map((d) => DAY_SHORT[d - 1])
+  if (sorted.length === 7) return "Daily"
+  const names = sorted.map((d) => WEEKDAYS_EN[d - 1])
   const consecutive = sorted.every((d, i) => i === 0 || d === sorted[i - 1] + 1)
   if (consecutive && sorted.length > 2) return `${names[0]}–${names.at(-1)}`
-  return names.length === 1
-    ? names[0]
-    : `${names.slice(0, -1).join(", ")} i ${names.at(-1)}`
+  return new Intl.ListFormat("en-GB").format(names)
 }
 
 export function formatHours(offer: Offer): string {
@@ -20,7 +17,7 @@ export function formatHours(offer: Offer): string {
 }
 
 export function formatDate(isoDate: string): string {
-  return new Intl.DateTimeFormat("pl-PL", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",

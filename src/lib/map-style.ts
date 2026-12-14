@@ -85,19 +85,11 @@ const HIDDEN_LAYERS = new Set([
   "boundary_disputed",
 ])
 
-/** The base style prefers English names; show the local (Polish) ones instead. */
-function withLocalNames(layer: StyleSpecification["layers"][number]) {
-  const field = layer.type === "symbol" && layer.layout?.["text-field"]
-  if (!field || !JSON.stringify(field).includes("name")) return layer
-  return { ...layer, layout: { ...layer.layout, "text-field": ["get", "name"] } } as typeof layer
-}
-
 export function customizeStyle(style: StyleSpecification): StyleSpecification {
   return {
     ...style,
     layers: style.layers
       .filter((layer) => !HIDDEN_LAYERS.has(layer.id))
-      .map(withLocalNames)
       .map((layer) => {
         const paint = PAINT_OVERRIDES[layer.id]
         if (layer.id.startsWith("label_")) {

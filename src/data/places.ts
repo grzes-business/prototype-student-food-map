@@ -1,3 +1,4 @@
+import offerTranslations from "./offer-translations.json"
 import placesJson from "./places.json"
 import wroclawJson from "./wroclaw.json"
 
@@ -10,7 +11,7 @@ export type Offer = {
   id: string
   title: string
   description: string | null
-  /** Short label such as "29 zł", "−50%" or "1+1"; null when the source gives no usable value. */
+  /** Short label such as "PLN 29", "−50%" or "1+1"; null when the source gives no usable value. */
   value: string | null
   photo: string
   days: Weekday[]
@@ -47,7 +48,30 @@ export type Place = {
   offers: Offer[]
 }
 
-export const places = placesJson as unknown as Place[]
+const english: Readonly<Record<string, string>> = offerTranslations
+
+// Match the source wording so a changed offer never inherits an outdated translation.
+function translateOfferText(text: string): string {
+  return Object.hasOwn(english, text) ? english[text] : text
+}
+
+function formatOfferValue(value: string): string {
+  const price = /^(od )?(\d+(?:,\d+)?) zł$/.exec(value)
+  if (!price) return translateOfferText(value)
+
+  const [, from, amount] = price
+  return `${from ? "from " : ""}PLN ${amount.replace(",", ".")}`
+}
+
+export const places = (placesJson as unknown as Place[]).map((place) => ({
+  ...place,
+  offers: place.offers.map((offer) => ({
+    ...offer,
+    title: translateOfferText(offer.title),
+    description: offer.description === null ? null : translateOfferText(offer.description),
+    value: offer.value === null ? null : formatOfferValue(offer.value),
+  })),
+}))
 
 /** City limits from OpenStreetMap: [west, south, east, north] and the outline. */
 export const wroclaw = wroclawJson as unknown as {
@@ -56,8 +80,8 @@ export const wroclaw = wroclawJson as unknown as {
 }
 
 export const CATEGORY_LABEL: Record<Category, string> = {
-  RESTAURACJA: "Restauracja",
+  RESTAURACJA: "Restaurant",
   BAR: "Bar",
   FAST_FOOD: "Fast food",
-  KAWIARNIA: "Kawiarnia",
+  KAWIARNIA: "Café",
 }

@@ -4,9 +4,9 @@ import type { Amenities, AmenityKey } from "@/data/places"
 import { cn } from "@/lib/utils"
 
 export const AMENITIES: { key: AmenityKey; label: string; icon: LucideIcon }[] = [
-  { key: "vegetarian", label: "Wege", icon: Vegan },
-  { key: "glutenFree", label: "Bez glutenu", icon: WheatOff },
-  { key: "petFriendly", label: "Przyjazne zwierzętom", icon: PawPrint },
+  { key: "vegetarian", label: "Vegetarian", icon: Vegan },
+  { key: "glutenFree", label: "Gluten-free", icon: WheatOff },
+  { key: "petFriendly", label: "Pet-friendly", icon: PawPrint },
 ]
 
 export function AmenityFilters({
@@ -19,7 +19,7 @@ export function AmenityFilters({
   onToggle: (key: AmenityKey) => void
 }) {
   return (
-    <div role="group" aria-label="Filtry" className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label="Filters" className="flex flex-wrap gap-1.5">
       {AMENITIES.map(({ key, label, icon: Icon }) => {
         const on = selected.includes(key)
         return (
@@ -50,9 +50,9 @@ export function AmenityFilters({
 }
 
 const STATUS: Record<AmenityKey, { yes: string; no: string }> = {
-  vegetarian: { yes: "Są opcje", no: "Brak opcji" },
-  glutenFree: { yes: "Są opcje", no: "Brak opcji" },
-  petFriendly: { yes: "Tak", no: "Nie" },
+  vegetarian: { yes: "Options available", no: "None available" },
+  glutenFree: { yes: "Options available", no: "None available" },
+  petFriendly: { yes: "Yes", no: "No" },
 }
 
 export function AmenityList({ amenities }: { amenities: Amenities }) {
@@ -74,7 +74,7 @@ export function AmenityList({ amenities }: { amenities: Amenities }) {
                   value && "text-emerald-700"
                 )}
               >
-                {value === null ? "Brak informacji" : value ? STATUS[key].yes : STATUS[key].no}
+                {value === null ? "No information" : value ? STATUS[key].yes : STATUS[key].no}
               </dd>
             </div>
           )
@@ -82,7 +82,7 @@ export function AmenityList({ amenities }: { amenities: Amenities }) {
       </dl>
       {amenities.glutenFree && (
         <p className="mt-2 text-xs text-muted-foreground">
-          Masz alergię lub celiakię? Potwierdź w lokalu przed zamówieniem.
+          If you have an allergy or coeliac disease, check with staff before ordering.
         </p>
       )}
     </section>

@@ -46,7 +46,7 @@ export function OfferDetails({ place, now }: { place: Place; now: Date }) {
           ))}
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">
-          Zdjęcia poglądowe. Dane z{" "}
+          Illustrative photos. Offers sourced from{" "}
           <a
             href={place.sourceUrl}
             target="_blank"
@@ -55,7 +55,7 @@ export function OfferDetails({ place, now }: { place: Place; now: Date }) {
           >
             tanioteraz.pl
           </a>
-          , sprawdzone {formatDate(oldestCheck)}. Warto potwierdzić na miejscu.
+          , last checked {formatDate(oldestCheck)}. Check with the venue for current offers.
         </p>
       </section>
 
@@ -73,7 +73,7 @@ export function OfferDetails({ place, now }: { place: Place; now: Date }) {
         render={<a href={directionsUrl} target="_blank" rel="noreferrer" />}
       >
         <Navigation data-icon="inline-start" />
-        Wyznacz trasę
+        Get directions
       </Button>
     </div>
   )
@@ -106,10 +106,10 @@ function OfferRow({ offer, active }: { offer: Offer; active: boolean }) {
             {active && (
               <Badge className="bg-emerald-500/12 text-emerald-700">
                 <span className="size-1.5 rounded-full bg-emerald-500" />
-                Trwa teraz
+                Available now
               </Badge>
             )}
-            {offer.studentsOnly && <Badge variant="secondary">Z legitymacją</Badge>}
+            {offer.studentsOnly && <Badge variant="secondary">Student ID required</Badge>}
           </div>
         )}
       </div>

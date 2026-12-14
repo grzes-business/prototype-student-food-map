@@ -37,7 +37,6 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 import { clusterPlaces, MAX_CLUSTER_ZOOM, type Cluster } from "@/lib/cluster"
 import { loadMapStyle } from "@/lib/map-style"
 import { isOfferActive } from "@/lib/offer"
-import { plural } from "@/lib/plural"
 
 // Served from /public, see scripts/copy-maplibre-worker.mjs
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs")
@@ -277,7 +276,7 @@ export function FoodMap() {
                     size="icon-sm"
                     className="-mt-1 -mr-2 text-muted-foreground"
                     onClick={clear}
-                    aria-label="Zamknij"
+                    aria-label="Close"
                   >
                     <X />
                   </Button>
@@ -289,7 +288,7 @@ export function FoodMap() {
         </Map>
       ) : (
         <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-          {styleError ? "Nie udało się wczytać mapy. Sprawdź połączenie." : "Wczytuję mapę…"}
+          {styleError ? "Couldn’t load the map. Check your connection." : "Loading map…"}
         </div>
       )}
 
@@ -301,11 +300,11 @@ export function FoodMap() {
               Student Eats
             </h1>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {plural(visible.length, "lokal", "lokale", "lokali")} z promocjami we Wrocławiu
+              {visible.length} {visible.length === 1 ? "place" : "places"} with deals in Wrocław
               <span className="mx-1.5">·</span>
               <span className="inline-flex items-center gap-1">
                 <span className="size-1.5 rounded-full bg-emerald-500" />
-                {activeCount} teraz
+                {activeCount} active now
               </span>
             </p>
           </div>
@@ -321,7 +320,7 @@ export function FoodMap() {
           size="icon-lg"
           className="pointer-events-auto rounded-xl border-0 bg-background/85 shadow-[0_8px_24px_-12px_rgba(30,25,15,0.3)] ring-1 ring-black/5 backdrop-blur-md"
           onClick={recenter}
-          aria-label="Pokaż cały Wrocław"
+          aria-label="Show all of Wrocław"
         >
           <LocateFixed />
         </Button>

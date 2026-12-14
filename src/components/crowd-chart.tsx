@@ -3,9 +3,9 @@ import { crowdToday, type CrowdLevel } from "@/lib/crowd"
 import { cn } from "@/lib/utils"
 
 const LEVEL: Record<CrowdLevel, { now: string; label: string; dot: string }> = {
-  quiet: { now: "Teraz zwykle spokojnie", label: "spokojnie", dot: "bg-emerald-500" },
-  moderate: { now: "Teraz zwykle umiarkowany ruch", label: "umiarkowany ruch", dot: "bg-amber-500" },
-  busy: { now: "Teraz zwykle tłoczno", label: "tłoczno", dot: "bg-red-500" },
+  quiet: { now: "Usually quiet at this time", label: "quiet", dot: "bg-emerald-500" },
+  moderate: { now: "Usually moderately busy at this time", label: "moderately busy", dot: "bg-amber-500" },
+  busy: { now: "Usually busy at this time", label: "busy", dot: "bg-red-500" },
 }
 
 const hh = (hour: number) => `${hour % 24}:00`
@@ -19,19 +19,19 @@ export function CrowdChart({ place, now }: { place: Place; now: Date }) {
       <div className="flex items-center gap-2 text-sm font-medium">
         {current && <span className={cn("size-2 rounded-full", LEVEL[current.level].dot)} />}
         {hours.length === 0
-          ? "Dziś nieczynne"
+          ? "Closed today"
           : current
             ? LEVEL[current.level].now
-            : "Teraz poza godzinami otwarcia"}
+            : "Outside opening hours"}
       </div>
       {hours.length > 0 && (
         <>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {busy.length > 0
-              ? `Godziny szczytu dziś: ${busy.map(([a, b]) => `${hh(a)}–${hh(b)}`).join(" i ")}`
-              : "Dziś bez wyraźnych godzin szczytu"}
+              ? `Peak hours today: ${busy.map(([a, b]) => `${hh(a)}–${hh(b)}`).join(", ")}`
+              : "No clear peak hours today"}
           </p>
-          <ol className="mt-2 flex h-12 items-end gap-[3px]" aria-label="Szacowany ruch w ciągu dnia">
+          <ol className="mt-2 flex h-12 items-end gap-[3px]" aria-label="Estimated busyness throughout the day">
             {hours.map(({ hour, load, level }) => (
               <li
                 key={hour}
@@ -58,7 +58,7 @@ export function CrowdChart({ place, now }: { place: Place; now: Date }) {
         </>
       )}
       <p className="mt-1.5 text-xs text-muted-foreground">
-        Szacunek na podstawie typu lokalu i pory dnia, nie pomiar.
+        Based on typical patterns for this type of venue and time of day.
       </p>
     </section>
   )
